@@ -22,9 +22,9 @@ ln -s "$PWD/chytalnia/skills/metryky" ~/.claude/skills/metryky
 | | Про що | Найдорожче з того, що всередині |
 |---|---|---|
 | [**metryky**](skills/metryky/SKILL.md) | Метричні книги й акти ЗАГС: де взяти справу, як прочитати аркуш, як записати прочитане | Одна сторінка = один агент. Агент, що прочитав тринадцять сторінок підряд, коштував 251 тисячу токенів, а три сусідні вмерли на ліміті, не записавши нічого |
-| [**zvirka**](skills/zvirka/SKILL.md) | Звірка написаного проти джерел: чи джерело каже саме це, чи виноска стоїть на потрібному реченні | Вікно навколо слів твердження **завжди** містить те, що шукали, тому «не знайшов» неможливо відрізнити від «джерело цього не каже» |
-| [**presa**](skills/presa/SKILL.md) | Стара періодика: ключі пошуку, вирізки замість шпальт, чотири тихі поломки OCR | З восьми написань назви села матеріал дала рівно одна форма. До того село пів року стояло як «у пресі порожньо» |
-| [**rozvidka**](skills/rozvidka/SKILL.md) | Розвідка кількома агентами: ексклюзивні зони, ракурси, стелі викликів, бюджет | Ділити треба за джерелами, а не за темами: сім агентів по семи джерельних зонах не перетнулися жодного разу |
+| [**zvirka**](skills/zvirka/SKILL.md) | Звірка написаного проти джерел: з дослівним місцем і зображенням, а не з власною нотаткою; скільки проходів, у якому порядку і де зупинити кола правок | Вибірковий аудит показує 90% там, де суцільна звірка знаходить десятки помилок на сторінку. А будь-яка перевірка виглядає корисною, доки її не порівняли з випадково вибраними реченнями |
+| [**presa**](skills/presa/SKILL.md) | Стара періодика: ключі пошуку, вирізок для пошуку і шпальта для перевірки, мертвий пошук при живому доступі, тихі поломки OCR | З восьми написань назви села матеріал дала рівно одна форма. До того село пів року стояло як «у пресі порожньо» |
+| [**rozvidka**](skills/rozvidka/SKILL.md) | Розвідка кількома агентами: зони за джерелами, ракурси, стелі викликів, куди йдуть гроші | Ділити за джерелами, а не за темами, і межу зони писати назвою джерела. Розвідка коштує кілька відсотків, а перша хвиля дає 88% виносок, тож урізати її немає сенсу |
 
 ## Матеріали
 
@@ -36,7 +36,7 @@ ln -s "$PWD/chytalnia/skills/metryky" ~/.claude/skills/metryky
 | [**perevirka.md**](materials/perevirka.md) | Як перевіряти написане про своє село: три найчастіші помилки (цифра з розпізнаного тексту, речення, що каже більше за документ, посилання не біля того твердження), чому автор їх не бачить і чому потрібні двоє перевіряльників. На пʼяти сторінках сіл у середньому 22 помилки на сторінку, і дві третини з них знайшов лише один із двох |
 | [**doslidzhennia/**](materials/doslidzhennia/) | Журнал наших вимірів: що справді робить тексти точнішими, а що лише здається корисним. Одна перевірка моделлю бачить близько третини помилок сторінки, дві - половину, а три перевірки, звужені кожна до одного класу помилок, знаходять удвічі більше; довші цитати й дешевша модель автора дали вдвічі більше помилок. Вісім досліджень із числами, методом і межами |
 | [**pastky.md**](materials/pastky.md) | Двадцять три пастки архівного пошуку. Джерело, яке бреше про себе; пошук, який мовчить замість заперечувати; скан, на якому око бачить іншу неправду; перевірка, яка все пропустила |
-| [**htr.md**](skills/metryky/references/htr.md) | Чому автоматичне читання рукопису поки що не працює, з арифметикою порогу. Варте читання, навіть якщо метрики вам байдужі |
+| [**htr.md**](skills/metryky/references/htr.md) | Чому машинному прочитанню рукопису поки не можна вірити (стан на грудень 2026 року), з арифметикою порогу, і де відкритий рушій годиться як шукач аркушів. Варте читання, навіть якщо метрики вам байдужі |
 
 ## Матеріали до пошуку
 
@@ -73,9 +73,9 @@ Mistok currently covers 42 villages of the Makariv district (Kyiv oblast): 8,876
 There is no generic advice here. Every rule either cost a broken run or was measured, and the number sits next to the rule. For example, one agent that read thirteen register pages in a row burned 251k tokens while three neighbouring agents hit the limit without writing anything, hence the rule "one page, one agent".
 
 - **metryky** - reading parish registers and civil registry acts from scans: where to find the file, how to read a page, how to record what was read.
-- **zvirka** - checking a finished text against its sources: does the source say exactly this, and is the footnote on the right sentence.
-- **presa** - searching digitized old newspapers: search keys across word forms and pre-reform spelling, clippings instead of full pages, silent OCR failures.
-- **rozvidka** - splitting research across parallel agents: exclusive source zones, call ceilings, where the budget actually goes.
+- **zvirka** - checking a finished text against its sources: against the exact passage and the scan image rather than your own notes, which passes to run in what order, and when to stop rounds of fixes.
+- **presa** - searching digitized old newspapers: search keys across word forms and pre-reform spelling, clippings to triage and the full page to verify, a dead search behind a live subscription, silent OCR failures.
+- **rozvidka** - splitting research across parallel agents: zones by source rather than topic, call ceilings, and where the budget actually goes (research is a few percent of the cost, checking facts is a fifth to nearly a half).
 - **[doslidzhennia/](materials/doslidzhennia/)** - a log of our measurements (in Ukrainian): what actually makes model-written local history more accurate. One model check finds about a third of a page's errors, two find about half, and three checks each narrowed to one error class find twice as many; longer quotes and a cheaper writing model doubled the errors. Eight studies with numbers, method and limits.
 - **[pastky.md](materials/pastky.md)** - twenty-three pitfalls of archival search.
 - **[kanaly.md](materials/kanaly.md)** - how to search ten sources for a family or a village (newspapers, FamilySearch, repression volumes, civil registry acts, church records, Wikimedia Commons, war memorial databases, Słownik geograficzny, library catalogues) and where each one misleads.
