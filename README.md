@@ -4,84 +4,52 @@
 
 ![Читальня «Містка»](.github/media/hero.jpg)
 
-Як шукати, перевіряти й читати архівні джерела разом із мовною моделлю. Скіли для Claude Code, методики й матеріали, напрацьовані в роботі над сайтом [«Місток»](https://mistok.wiki).
+Поки ми пишемо історії сіл для [«Містка»](https://mistok.wiki), накопичується знання: де шукати документи, як їх читати і як не помилитися. Тут воно зібране для всіх. Беріть і користуйтеся.
 
-**Тут немає порад.** Кожне правило або коштувало зіпсутого прогону, або виміряне числом, і число стоїть поруч із правилом.
+## Шукаєте своє село чи родину
 
-## Поставити
+- [Де шукати](materials/kanaly.md) - десять архівів і сайтів (FamilySearch, ДАКО, «Реабілітовані історією», старі газети та інші) і де кожен може збити з пантелику.
+- [Пастки пошуку](materials/pastky.md) - коли джерело каже про себе неправду, а пошук мовчить замість сказати «немає».
+- [Як перевірити написане про своє село](materials/perevirka.md) - три найчастіші помилки і як їх помітити.
+- [Покажчики](pokazhchyky/) - у якій справі й на якому аркуші шукати своє село: ревізькі казки 1795-1834 років, «Історія міст і сіл» 1971 року.
+- [Тексти старих книжок](teksty/) - 35 томів до 1917 року, у яких можна знайти прізвище чи село звичайним пошуком.
+- [Бібліографія](dzherela/) - усі джерела «Містка» одним файлом.
+
+## Працюєте з Claude чи іншою мовною моделлю
+
+Скіл - це інструкція, яку модель читає перед роботою. Їх тут чотири:
+
+| | Для чого |
+|---|---|
+| [**metryky**](skills/metryky/SKILL.md) | прочитати метричну книгу чи акт ЗАГС зі скану |
+| [**zvirka**](skills/zvirka/SKILL.md) | перевірити готовий текст проти джерел |
+| [**presa**](skills/presa/SKILL.md) | шукати в оцифрованих старих газетах |
+| [**rozvidka**](skills/rozvidka/SKILL.md) | розділити пошук між кількома агентами |
+
+Поставити в Claude Code:
 
 ```bash
 git clone https://github.com/mistok-wiki/chytalnia.git
 ln -s "$PWD/chytalnia/skills/metryky" ~/.claude/skills/metryky
 ```
 
-Символьне посилання зручніше за копію: `git pull` оновлює скіл на місці. Так само для решти скілів. Далі вони підхоплюються самі, коли ви просите прочитати скан або звірити текст із джерелами.
+Так само для решти. Скіли - звичайний текст, тож годяться й для інших інструментів.
 
-## Скіли
+Щоб побачити роботу цілком: [одне село від початку до кінця](materials/prohin-sela.md), [як доробляємо вже опубліковане](materials/dozbir.md), [наші виміри](materials/doslidzhennia/), [чому машині поки не можна доручити читати рукопис](skills/metryky/references/htr.md). Приклад результату: [один аркуш, прочитаний скілом](examples/posimeinyi-spysok/).
 
-| | Про що | Найдорожче з того, що всередині |
-|---|---|---|
-| [**metryky**](skills/metryky/SKILL.md) | Метричні книги й акти ЗАГС: де взяти справу, як прочитати аркуш, як записати прочитане | Одна сторінка = один агент. Агент, що прочитав тринадцять сторінок підряд, коштував 251 тисячу токенів, а три сусідні вмерли на ліміті, не записавши нічого |
-| [**zvirka**](skills/zvirka/SKILL.md) | Звірка написаного проти джерел: з дослівним місцем і зображенням, а не з власною нотаткою; скільки проходів, у якому порядку і де зупинити кола правок | Вибірковий аудит показує 90% там, де суцільна звірка знаходить десятки помилок на сторінку. А будь-яка перевірка виглядає корисною, доки її не порівняли з випадково вибраними реченнями |
-| [**presa**](skills/presa/SKILL.md) | Стара періодика: ключі пошуку, вирізок для пошуку і шпальта для перевірки, мертвий пошук при живому доступі, тихі поломки OCR | З восьми написань назви села матеріал дала рівно одна форма. До того село пів року стояло як «у пресі порожньо» |
-| [**rozvidka**](skills/rozvidka/SKILL.md) | Розвідка кількома агентами: зони за джерелами, ракурси, стелі викликів, куди йдуть гроші | Ділити за джерелами, а не за темами, і межу зони писати назвою джерела. Розвідка коштує кілька відсотків, а перша хвиля дає 88% виносок, тож урізати її немає сенсу |
+## Знайшли помилку
 
-## Матеріали
+Більшість матеріалу зібрав Claude, а я перечитую, що встигаю, тож помилка могла проскочити. Відкрийте issue чи pull request і напишіть, звідки ви знаєте: справа, сторінка, посилання.
 
-| | Про що |
-|---|---|
-| [**prohin-sela.md**](materials/prohin-sela.md) | Як робиться одне село, від запиту читача до відкритого PR: схема з усіма ролями, воротами й петлями. 30-60 агентів, 1000-2000 запитів до моделі й 4-12 сторінок на село; жоден агент не перевіряє сам себе і жоден не публікує |
-| [**dozbir.md**](materials/dozbir.md) | Друга половина роботи: що робити з уже опублікованим. Шість місць, де лежить борг, 10-15 розвідників по каналах одночасно, позитивний контроль перед кожним «порожньо», чотири перевірки знахідки, суд і внесення по селах |
-| [**kanaly.md**](materials/kanaly.md) | Як заходити в десять джерел для пошуку роду й села (LIBRARIA, FamilySearch, «Реабілітовані історією», ДАКО, ЦДІАК, Вікісховище, Книга Памʼяті, ОБД «Меморіал», Słownik geograficzny, бібліотечні каталоги) і де кожне збиває з пантелику. Прізвища великими літерами, через які пошук знаходить 44 людини з 278; чуже село під правильною назвою; титул справи, що бреше про її зміст |
-| [**perevirka.md**](materials/perevirka.md) | Як перевіряти написане про своє село: три найчастіші помилки (цифра з розпізнаного тексту, речення, що каже більше за документ, посилання не біля того твердження), чому автор їх не бачить і чому потрібні двоє перевіряльників. На пʼяти сторінках сіл у середньому 22 помилки на сторінку, і дві третини з них знайшов лише один із двох |
-| [**doslidzhennia/**](materials/doslidzhennia/) | Журнал наших вимірів: що справді робить тексти точнішими, а що лише здається корисним. Одна перевірка моделлю бачить близько третини помилок сторінки, дві - половину, а три перевірки, звужені кожна до одного класу помилок, знаходять удвічі більше; довші цитати й дешевша модель автора дали вдвічі більше помилок. Вісім досліджень із числами, методом і межами |
-| [**pastky.md**](materials/pastky.md) | Двадцять три пастки архівного пошуку. Джерело, яке бреше про себе; пошук, який мовчить замість заперечувати; скан, на якому око бачить іншу неправду; перевірка, яка все пропустила |
-| [**htr.md**](skills/metryky/references/htr.md) | Чому машинному прочитанню рукопису поки не можна вірити (стан на грудень 2026 року), з арифметикою порогу, і де відкритий рушій годиться як шукач аркушів. Варте читання, навіть якщо метрики вам байдужі |
+Що додалося нового - у [ZMINY.md](ZMINY.md).
 
-## Матеріали до пошуку
-
-| | Що всередині |
-|---|---|
-| [**pokazhchyky/**](pokazhchyky/) | Де в справі чи томі лежить ваше село: ревізькі казки Київського повіту 1795-1834 років по пʼятьох справах ДАКО, зміст і покажчик «Історії міст і сіл» 1971 року по всій Київщині, люди макарівського розділу поіменно. У `tsv`, відкривається таблицею |
-| [**dzherela/**](dzherela/) | Бібліографія «Містка»: 1421 джерело з архівними адресами й посиланнями, одним файлом |
-| [**teksty/**](teksty/) | Розпізнаний текст тридцяти пʼяти томів: видання до 1917 року й довідник 1947 року, щоб шукати прізвище чи село, а не гортати скан |
-
-Це росте з кожним селом: що і коли додалося, записано в [`ZMINY.md`](ZMINY.md).
-
-**Хто це збирає.** Насамперед штучний інтелект, Claude, у процесі роботи над «Містком»: він читає скани, виписує покажчики й звіряє написане з джерелами, а я перечитую й правлю за ним те, до чого дістаю. Обсяги такі, що помилка могла пройти повз мене: переплутана цифра сторінки, не та літера в назві села, зайвий рядок. Якщо ви таке помітили, відкрийте pull request або issue, я подивлюся. Найкорисніша правка та, де сказано, звідки ви знаєте: номер справи, сторінка скану, посилання.
-
-## Приклад
-
-[Один аркуш, прочитаний за цим скілом](examples/posimeinyi-spysok/): ось [фото](examples/posimeinyi-spysok/skan.jpeg), ось [що вийшло](examples/posimeinyi-spysok/prochytannia.md). Замовлення було «прочитай метрику», а перше, що дав прохід, - це не метрична книга, а посімейний список ревізького типу.
-
-## Це не лише для Claude Code
-
-Скіл це markdown, а не код. Порядок роботи, пастки й числа однаково читаються людиною й однаково кладуться в будь-який інший інструмент. Команди в текстах загальні (`pdftotext`, `pdfimages`, `pdftoppm`), ставити нічого не треба.
-
-## Ліцензія
-
-[MIT](LICENSE). Беріть, копіюйте, переробляйте під себе, вставляйте у свої скіли й проєкти, робіть що завгодно - питати дозволу не треба. Єдина умова MIT - зберігати текст ліцензії в копіях.
-
-Єдине прохання, і воно не юридичне: згадуйте час від часу [«Місток»](https://mistok.wiki) :)
+Ліцензія [MIT](LICENSE): робіть що завгодно. Єдине прохання - часом згадуйте «Місток» :)
 
 ## In English
 
-Methods for finding, reading and fact-checking archival sources together with a language model: Claude Code skills and reference material built while researching [Mistok](https://mistok.wiki), a Ukrainian local-history site.
+Here we share what we learn while writing village histories for [Mistok](https://mistok.wiki), a Ukrainian local-history site: where to find archival records, how to read them, and how to check what was written. Everything is in Ukrainian.
 
-Mistok currently covers 42 villages of the Makariv district (Kyiv oblast): 8,876 parish-register records, 116 biographies and 550 cited sources, with a footnote on every sentence. To see what a skill actually produces, here is [one page read with metryky](examples/posimeinyi-spysok): the [scan](examples/posimeinyi-spysok/skan.jpeg) and [the result](examples/posimeinyi-spysok/prochytannia.md).
+- **Looking for your village or family:** [where to search](materials/kanaly.md), [pitfalls](materials/pastky.md), [finding aids](pokazhchyky/), [OCR text of pre-1917 books](teksty/), [bibliography](dzherela/).
+- **Working with Claude or another language model:** four skills - [metryky](skills/metryky/SKILL.md) (reading parish registers and civil records from scans), [zvirka](skills/zvirka/SKILL.md) (fact-checking a text against its sources), [presa](skills/presa/SKILL.md) (searching digitized old newspapers), [rozvidka](skills/rozvidka/SKILL.md) (splitting research across parallel agents). They are plain Markdown, so any tool can use them.
 
-There is no generic advice here. Every rule either cost a broken run or was measured, and the number sits next to the rule. For example, one agent that read thirteen register pages in a row burned 251k tokens while three neighbouring agents hit the limit without writing anything, hence the rule "one page, one agent".
-
-- **metryky** - reading parish registers and civil registry acts from scans: where to find the file, how to read a page, how to record what was read.
-- **zvirka** - checking a finished text against its sources: against the exact passage and the scan image rather than your own notes, which passes to run in what order, and when to stop rounds of fixes.
-- **presa** - searching digitized old newspapers: search keys across word forms and pre-reform spelling, clippings to triage and the full page to verify, a dead search behind a live subscription, silent OCR failures.
-- **rozvidka** - splitting research across parallel agents: zones by source rather than topic, call ceilings, and where the budget actually goes (research is a few percent of the cost, checking facts is a fifth to nearly a half).
-- **[doslidzhennia/](materials/doslidzhennia/)** - a log of our measurements (in Ukrainian): what actually makes model-written local history more accurate. One model check finds about a third of a page's errors, two find about half, and three checks each narrowed to one error class find twice as many; longer quotes and a cheaper writing model doubled the errors. Eight studies with numbers, method and limits.
-- **[pastky.md](materials/pastky.md)** - twenty-three pitfalls of archival search.
-- **[kanaly.md](materials/kanaly.md)** - how to search ten sources for a family or a village (newspapers, FamilySearch, repression volumes, civil registry acts, church records, Wikimedia Commons, war memorial databases, Słownik geograficzny, library catalogues) and where each one misleads.
-- **[perevirka.md](materials/perevirka.md)** - how to check what is written about your village: the three most common errors, why the author cannot see them, and why two independent readers find different things.
-- **[pokazhchyky/](pokazhchyky/)**, **[dzherela/](dzherela/)**, **[teksty/](teksty/)** - finding aids (which file and page holds which village in the 1795-1834 revision lists and in the 1971 regional history volume), the full bibliography behind the site, and OCR text of pre-1917 books to search by surname or village. Grows with every village, see [ZMINY.md](ZMINY.md).
-
-Most of this material is gathered by Claude in the course of the work: it reads the scans, transcribes the finding aids and checks the text against its sources, and I review and correct what I can reach. At this volume a mistake can slip past me: a wrong page number, a wrong letter in a village name, a stray row. If you spot one, open a pull request or an issue and I will look at it; the most useful correction says where you know it from.
-
-The skills are plain Markdown written in Ukrainian, so they work with any tool, not only Claude Code. Licensed under [MIT](LICENSE).
+Most of this was gathered by Claude and reviewed by me as far as I can reach, so mistakes may slip through. If you spot one, open an issue or a pull request. Licensed under [MIT](LICENSE).
