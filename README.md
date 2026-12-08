@@ -14,6 +14,7 @@
 - [Покажчики](pokazhchyky/) - у якій справі й на якому аркуші шукати своє село: ревізькі казки 1795-1834 років, «Історія міст і сіл» 1971 року.
 - [Тексти старих книжок](teksty/) - 35 томів до 1917 року, у яких можна знайти прізвище чи село звичайним пошуком.
 - [Бібліографія](dzherela/) - усі джерела «Містка» одним файлом.
+- [Чи можна показати скан](materials/prava-na-skany.md) - що з архівних сканів, газет і книжок можна викласти на свій сайт і як підписати. Не юридична консультація.
 
 ## Працюєте з Claude чи іншою мовною моделлю
 
@@ -49,7 +50,7 @@ ln -s "$PWD/chytalnia/skills/metryky" ~/.claude/skills/metryky
 
 Here we share what we learn while writing village histories for [Mistok](https://mistok.wiki), a Ukrainian local-history site: where to find archival records, how to read them, and how to check what was written. Everything is in Ukrainian.
 
-- **Looking for your village or family:** [where to search](materials/kanaly.md), [pitfalls](materials/pastky.md), [finding aids](pokazhchyky/), [OCR text of pre-1917 books](teksty/), [bibliography](dzherela/).
+- **Looking for your village or family:** [where to search](materials/kanaly.md), [pitfalls](materials/pastky.md), [finding aids](pokazhchyky/), [OCR text of pre-1917 books](teksty/), [bibliography](dzherela/), [can I show this scan](materials/prava-na-skany.md) (Ukrainian law, not legal advice).
 - **Working with Claude or another language model:** four skills - [metryky](skills/metryky/SKILL.md) (reading parish registers and civil records from scans), [zvirka](skills/zvirka/SKILL.md) (fact-checking a text against its sources), [presa](skills/presa/SKILL.md) (searching digitized old newspapers), [rozvidka](skills/rozvidka/SKILL.md) (splitting research across parallel agents). They are plain Markdown, so any tool can use them.
 
 Most of this was gathered by Claude and reviewed by me as far as I can reach, so mistakes may slip through. If you spot one, open an issue or a pull request. Licensed under [MIT](LICENSE).
